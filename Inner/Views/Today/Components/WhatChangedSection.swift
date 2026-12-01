@@ -1,45 +1,37 @@
-//
-//  WhatChangedSection.swift
-//  Inner
-//
-//  Created by Karina Kazbekova on 01.10.2026.
-//
-
 import SwiftUI
 
 struct WhatChangedSection: View {
+    @Environment(\.locale) private var appLocale
+
     let deviations: [MetricDeviation]
 
     var body: some View {
-        VStack(
-            alignment: .leading,
-            spacing: 14
-        ) {
-            Text("What Changed")
-                .font(.title3.bold())
+        VStack(alignment: .leading, spacing: 14) {
+            InnerSectionTitle(title: "What changed", subtitle: "Noticing what’s different")
 
             if deviations.isEmpty {
-                Text("We’re still learning what’s normal for you.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .frame(
-                        maxWidth: .infinity,
-                        alignment: .leading
-                    )
-                    .padding(18)
-                    .background(
-                        RoundedRectangle(
-                            cornerRadius: 22,
-                            style: .continuous
-                        )
-                        .fill(
-                            Color(
-                                .secondarySystemGroupedBackground
-                            )
-                        )
-                    )
+                HStack(alignment: .top, spacing: 13) {
+                    Image(systemName: "sparkles")
+                        .font(.system(size: 17))
+                        .foregroundStyle(InnerStyle.lavender)
+                        .frame(width: 38, height: 38)
+                        .background(InnerStyle.lavender.opacity(0.13), in: Circle())
+
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text("We’re still learning")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(InnerStyle.primaryText)
+                        Text("Keep checking in. INNER will reveal your personal patterns as more data becomes available.")
+                            .font(.system(size: 13))
+                            .foregroundStyle(InnerStyle.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .padding(17)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(InnerStyle.cardBackground())
             } else {
-                VStack(spacing: 10) {
+                VStack(spacing: 9) {
                     ForEach(deviations) { deviation in
                         deviationRow(deviation)
                     }
@@ -48,64 +40,51 @@ struct WhatChangedSection: View {
         }
     }
 
-    private func deviationRow(
-        _ deviation: MetricDeviation
-    ) -> some View {
-        let metadata = MetricMetadataProvider.metadata(
-            for: deviation.metric
-        )
+    private func deviationRow(_ deviation: MetricDeviation) -> some View {
+        let metadata = MetricMetadataProvider.metadata(for: deviation.metric)
 
-        return HStack {
-            VStack(
-                alignment: .leading,
-                spacing: 4
-            ) {
-                Text(metadata.title)
-                    .font(.subheadline)
+        return HStack(spacing: 12) {
+            Circle()
+                .fill(statusColor(deviation.status))
+                .frame(width: 8, height: 8)
 
-                Text(
-                    "\(AppFormatter.decimal(deviation.currentValue)) \(metadata.unit)"
-                )
-                .font(.headline)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(LocalizedStringKey(metadata.title))
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundStyle(InnerStyle.primaryText)
+                Text("\(AppFormatter.decimal(deviation.currentValue)) \(String(localized: String.LocalizationValue(metadata.unit), locale: appLocale))")
+                    .font(.system(size: 12))
+                    .foregroundStyle(InnerStyle.muted)
             }
 
             Spacer()
 
-            Text(statusText(deviation.status))
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+            Text(LocalizedStringKey(statusText(deviation.status)))
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(statusColor(deviation.status))
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(statusColor(deviation.status).opacity(0.12), in: Capsule())
         }
-        .padding(16)
-        .frame(maxWidth: .infinity)
-        .background(
-            RoundedRectangle(
-                cornerRadius: 18,
-                style: .continuous
-            )
-            .fill(
-                Color(
-                    .secondarySystemGroupedBackground
-                )
-            )
-        )
+        .padding(15)
+        .background(InnerStyle.cardBackground())
     }
 
-    private func statusText(
-        _ status: DeviationStatus
-    ) -> String {
+    private func statusColor(_ status: DeviationStatus) -> Color {
         switch status {
-        case .withinRange:
-            return "Usual"
+        case .withinRange: return InnerStyle.mint
+        case .aboveUsual: return InnerStyle.peach
+        case .belowUsual: return InnerStyle.blue
+        case .significantlyDifferent: return InnerStyle.lavender
+        }
+    }
 
-        case .aboveUsual:
-            return "Above usual"
-
-        case .belowUsual:
-            return "Below usual"
-
-        case .significantlyDifferent:
-            return "Different"
+    private func statusText(_ status: DeviationStatus) -> String {
+        switch status {
+        case .withinRange: return "Usual"
+        case .aboveUsual: return "Above usual"
+        case .belowUsual: return "Below usual"
+        case .significantlyDifferent: return "Different"
         }
     }
 }
-

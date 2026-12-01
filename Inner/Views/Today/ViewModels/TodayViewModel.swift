@@ -67,6 +67,7 @@ final class TodayViewModel {
             errorMessage = error.localizedDescription
         }
 
+        InnerWidgetSnapshotStore.save(health: state?.health, baselines: baselines)
         isLoading = false
     }
 

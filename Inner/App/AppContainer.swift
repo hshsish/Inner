@@ -16,6 +16,7 @@ final class AppContainer {
     let dailyStateRepository: DailyStateRepository
     let baselineRepository: BaselineRepository
     let insightRepository: InsightRepository
+    let factorEntryRepository: FactorEntryRepository
 
     let preferences: AppPreferences
     let router: AppRouter
@@ -25,6 +26,7 @@ final class AppContainer {
     let recalculationCoordinator: RecalculationCoordinator
     let dataSyncCoordinator: DataSyncCoordinator
     let backgroundSyncCoordinator: BackgroundSyncCoordinator
+    let sleepPreloadStore: SleepPreloadStore
 
     let saveCheckIn: SaveCheckInUseCase
     let getCheckIn: GetCheckInUseCase
@@ -35,6 +37,8 @@ final class AppContainer {
             let store = try PersistenceStore()
 
             persistenceStore = store
+            let sleepCacheRepository = SleepCacheRepository(context: store.context)
+            sleepPreloadStore = SleepPreloadStore(cache: sleepCacheRepository)
 
             checkInRepository = DailyCheckInRepositoryImpl(
                 context: store.context
@@ -55,6 +59,7 @@ final class AppContainer {
             insightRepository = InsightRepositoryImpl(
                 context: store.context
             )
+            factorEntryRepository = FactorEntryRepository(context: store.context)
 
             preferences = AppPreferences()
             router = AppRouter()
@@ -76,6 +81,7 @@ final class AppContainer {
                 healthKitService: healthKitService,
                 healthRepository: healthRepository,
                 recalculationCoordinator: recalculationCoordinator,
+                baselineRepository: baselineRepository,
                 dateProvider: dateProvider
             )
 

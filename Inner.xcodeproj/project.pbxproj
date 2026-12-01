@@ -6,7 +6,22 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A10000000000000000000003 /* InnerWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = A10000000000000000000001 /* InnerWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+
+        B00000000000000000000017 /* InnerWatch.app in Embed Watch Content */ = { isa = PBXBuildFile; fileRef = B00000000000000000000015 /* InnerWatch.app */; settings = { ATTRIBUTES = ( CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+        B00000000000000000000026 /* InnerWatchWidgets.appex in Embed PlugIns */ = { isa = PBXBuildFile; fileRef = B00000000000000000000025 /* InnerWatchWidgets.appex */; settings = { ATTRIBUTES = ( CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
+		A10000000000000000000005 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FE5A88B2306D45330070039C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000006;
+			remoteInfo = InnerWidget;
+		};
 		FE5A88C8306D45340070039C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = FE5A88B2306D45330070039C /* Project object */;
@@ -21,15 +36,49 @@
 			remoteGlobalIDString = FE5A88B9306D45330070039C;
 			remoteInfo = Inner;
 		};
+
+        B00000000000000000000027 /* Proxy to watch widget */ = { isa = PBXContainerItemProxy; containerPortal = FE5A88B2306D45330070039C /* Project object */; proxyType = 1; remoteGlobalIDString = B00000000000000000000020; remoteInfo = InnerWatchWidgets; };
+        B00000000000000000000028 /* Proxy to watch app */ = { isa = PBXContainerItemProxy; containerPortal = FE5A88B2306D45330070039C /* Project object */; proxyType = 1; remoteGlobalIDString = B00000000000000000000010; remoteInfo = InnerWatch; };
+
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		A10000000000000000000004 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A10000000000000000000003 /* InnerWidget.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+        B00000000000000000000014 /* Embed Watch Widgets */ = { isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = ( B00000000000000000000026 /* InnerWatchWidgets.appex in Embed PlugIns */, ); name = "Embed Watch Widgets"; runOnlyForDeploymentPostprocessing = 0; };
+        B00000000000000000000016 /* Embed Watch App */ = { isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = "$(CONTENTS_FOLDER_PATH)/Watch"; dstSubfolderSpec = 16; files = ( B00000000000000000000017 /* InnerWatch.app in Embed Watch Content */, ); name = "Embed Watch App"; runOnlyForDeploymentPostprocessing = 0; };
+
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		A10000000000000000000001 /* InnerWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = InnerWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		FE5A88BA306D45330070039C /* Inner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Inner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FE5A88C7306D45340070039C /* InnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FE5A88D1306D45340070039C /* InnerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InnerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+
+        B00000000000000000000015 /* InnerWatch.app */ = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InnerWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+        B00000000000000000000025 /* InnerWatchWidgets.appex */ = { isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = InnerWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A1000000000000000000000E /* Exceptions for "InnerWidget" folder in "InnerWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A10000000000000000000006 /* InnerWidget */;
+		};
 		FEC90B9A306E7FE600BAB44E /* Exceptions for "Inner" folder in "Inner" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -37,9 +86,28 @@
 			);
 			target = FE5A88B9306D45330070039C /* Inner */;
 		};
+		FEC94E0830B8929400BAB44E /* Exceptions for "Inner" folder in "InnerWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Assets.xcassets,
+			);
+			target = A10000000000000000000006 /* InnerWidget */;
+		};
+
+        B00000000000000000000002 /* Watch App exclusions */ = { isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = ( README.md, ); target = B00000000000000000000010 /* InnerWatch */; };
+        B00000000000000000000004 /* Watch Widget exclusions */ = { isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = ( README.md, ); target = B00000000000000000000020 /* InnerWatchWidgets */; };
+
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		A10000000000000000000002 /* InnerWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A1000000000000000000000E /* Exceptions for "InnerWidget" folder in "InnerWidget" target */,
+			);
+			path = InnerWidget;
+			sourceTree = "<group>";
+		};
 		FE5A88CA306D45340070039C /* InnerTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = InnerTests;
@@ -54,13 +122,26 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				FEC90B9A306E7FE600BAB44E /* Exceptions for "Inner" folder in "Inner" target */,
+				FEC94E0830B8929400BAB44E /* Exceptions for "Inner" folder in "InnerWidget" target */,
 			);
 			path = Inner;
 			sourceTree = "<group>";
 		};
+	
+/* watchOS synchronized sources */
+        B00000000000000000000001 /* InnerWatch */ = { isa = PBXFileSystemSynchronizedRootGroup; exceptions = ( B00000000000000000000002 /* Watch App exclusions */, ); path = InnerWatch; sourceTree = "<group>"; };
+        B00000000000000000000003 /* InnerWatchWidgets */ = { isa = PBXFileSystemSynchronizedRootGroup; exceptions = ( B00000000000000000000004 /* Watch Widget exclusions */, ); path = InnerWatchWidgets; sourceTree = "<group>"; };
+
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		A1000000000000000000000A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FE5A88B7306D45330070039C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -91,7 +172,11 @@
 				FE5A8906306D48960070039C /* Inner */,
 				FE5A88CA306D45340070039C /* InnerTests */,
 				FE5A88D4306D45340070039C /* InnerUITests */,
+				A10000000000000000000002 /* InnerWidget */,
+                B00000000000000000000001 /* InnerWatch */,
+                B00000000000000000000003 /* InnerWatchWidgets */,
 				FE5A88BB306D45330070039C /* Products */,
+				FEC94CC630B8909100BAB44E /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -101,13 +186,43 @@
 				FE5A88BA306D45330070039C /* Inner.app */,
 				FE5A88C7306D45340070039C /* InnerTests.xctest */,
 				FE5A88D1306D45340070039C /* InnerUITests.xctest */,
+                B00000000000000000000015 /* InnerWatch.app */,
+                B00000000000000000000025 /* InnerWatchWidgets.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		FEC94CC630B8909100BAB44E /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000001 /* InnerWidget.appex */,
+			);
+			name = "Recovered References";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		A10000000000000000000006 /* InnerWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000008 /* Build configuration list for PBXNativeTarget "InnerWidget" */;
+			buildPhases = (
+				A10000000000000000000009 /* Sources */,
+				A1000000000000000000000A /* Frameworks */,
+				A1000000000000000000000B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000002 /* InnerWidget */,
+			);
+			name = InnerWidget;
+			productName = InnerWidget;
+			productReference = A10000000000000000000001 /* InnerWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		FE5A88B9306D45330070039C /* Inner */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = FE5A88DB306D45340070039C /* Build configuration list for PBXNativeTarget "Inner" */;
@@ -115,10 +230,14 @@
 				FE5A88B6306D45330070039C /* Sources */,
 				FE5A88B7306D45330070039C /* Frameworks */,
 				FE5A88B8306D45330070039C /* Resources */,
+				A10000000000000000000004 /* Embed App Extensions */,
+                B00000000000000000000016 /* Embed Watch App */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A10000000000000000000007 /* PBXTargetDependency */,
+                B00000000000000000000029 /* Watch app dependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				FE5A8906306D48960070039C /* Inner */,
@@ -176,6 +295,10 @@
 			productReference = FE5A88D1306D45340070039C /* InnerUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+
+        B00000000000000000000010 /* InnerWatch */ = { isa = PBXNativeTarget; buildConfigurationList = B00000000000000000000030 /* Watch App configs */; buildPhases = ( B00000000000000000000011 /* Sources */, B00000000000000000000012 /* Frameworks */, B00000000000000000000013 /* Resources */, B00000000000000000000014 /* Embed Watch Widgets */, ); buildRules = (); dependencies = ( B00000000000000000000021 /* Watch widget dependency */, ); fileSystemSynchronizedGroups = ( B00000000000000000000001 /* InnerWatch */, ); name = InnerWatch; productName = InnerWatch; productReference = B00000000000000000000015 /* InnerWatch.app */; productType = "com.apple.product-type.application"; };
+        B00000000000000000000020 /* InnerWatchWidgets */ = { isa = PBXNativeTarget; buildConfigurationList = B00000000000000000000031 /* Watch Widget configs */; buildPhases = ( B00000000000000000000022 /* Sources */, B00000000000000000000023 /* Frameworks */, B00000000000000000000024 /* Resources */, ); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = ( B00000000000000000000003 /* InnerWatchWidgets */, ); name = InnerWatchWidgets; productName = InnerWatchWidgets; productReference = B00000000000000000000025 /* InnerWatchWidgets.appex */; productType = "com.apple.product-type.app-extension"; };
+
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -186,6 +309,9 @@
 				LastSwiftUpdateCheck = 2630;
 				LastUpgradeCheck = 2630;
 				TargetAttributes = {
+					A10000000000000000000006 = {
+						CreatedOnToolsVersion = 26.3;
+					};
 					FE5A88B9306D45330070039C = {
 						CreatedOnToolsVersion = 26.3;
 					};
@@ -204,6 +330,8 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				ru,
+				es,
 				Base,
 			);
 			mainGroup = FE5A88B1306D45330070039C;
@@ -214,13 +342,23 @@
 			projectRoot = "";
 			targets = (
 				FE5A88B9306D45330070039C /* Inner */,
+				A10000000000000000000006 /* InnerWidget */,
 				FE5A88C6306D45340070039C /* InnerTests */,
 				FE5A88D0306D45340070039C /* InnerUITests */,
+                B00000000000000000000010 /* InnerWatch */,
+                B00000000000000000000020 /* InnerWatchWidgets */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		A1000000000000000000000B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FE5A88B8306D45330070039C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -242,9 +380,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+
+        B00000000000000000000011 /* Sources */ = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        B00000000000000000000012 /* Frameworks */ = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        B00000000000000000000013 /* Resources */ = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        B00000000000000000000022 /* Sources */ = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        B00000000000000000000023 /* Frameworks */ = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        B00000000000000000000024 /* Resources */ = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		A10000000000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FE5A88B6306D45330070039C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -269,6 +422,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		A10000000000000000000007 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000006 /* InnerWidget */;
+			targetProxy = A10000000000000000000005 /* PBXContainerItemProxy */;
+		};
 		FE5A88C9306D45340070039C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = FE5A88B9306D45330070039C /* Inner */;
@@ -279,9 +437,51 @@
 			target = FE5A88B9306D45330070039C /* Inner */;
 			targetProxy = FE5A88D2306D45340070039C /* PBXContainerItemProxy */;
 		};
+
+        B00000000000000000000021 /* Watch widget dependency */ = { isa = PBXTargetDependency; target = B00000000000000000000020 /* InnerWatchWidgets */; targetProxy = B00000000000000000000027 /* Proxy to watch widget */; };
+        B00000000000000000000029 /* Watch app dependency */ = { isa = PBXTargetDependency; target = B00000000000000000000010 /* InnerWatch */; targetProxy = B00000000000000000000028 /* Proxy to watch app */; };
+
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		A1000000000000000000000C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = InnerWidget/InnerWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = VQ8J78LB7B;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = InnerWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = fobos.Inner.InnerWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A1000000000000000000000D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = InnerWidget/InnerWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = VQ8J78LB7B;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = InnerWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = fobos.Inner.InnerWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		FE5A88D9306D45340070039C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -559,9 +759,24 @@
 			};
 			name = Release;
 		};
+
+        B00000000000000000000032 /* Watch App Debug */ = { isa = XCBuildConfiguration; buildSettings = { CODE_SIGN_ENTITLEMENTS = InnerWatch/InnerWatch.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = VQ8J78LB7B; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_WKCompanionAppBundleIdentifier = fobos.Inner; INFOPLIST_KEY_WKWatchKitApp = YES; INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO; WATCHOS_DEPLOYMENT_TARGET = 11.0; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = fobos.Inner.watchkitapp; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = watchos; SKIP_INSTALL = NO; SWIFT_VERSION = 5.0; SUPPORTED_PLATFORMS = "watchos watchsimulator"; TARGETED_DEVICE_FAMILY = 4; }; name = Debug; };
+        B00000000000000000000033 /* Watch App Release */ = { isa = XCBuildConfiguration; buildSettings = { CODE_SIGN_ENTITLEMENTS = InnerWatch/InnerWatch.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = VQ8J78LB7B; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_WKCompanionAppBundleIdentifier = fobos.Inner; INFOPLIST_KEY_WKWatchKitApp = YES; INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO; WATCHOS_DEPLOYMENT_TARGET = 11.0; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = fobos.Inner.watchkitapp; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = watchos; SKIP_INSTALL = NO; SWIFT_VERSION = 5.0; SUPPORTED_PLATFORMS = "watchos watchsimulator"; TARGETED_DEVICE_FAMILY = 4; }; name = Release; };
+        B00000000000000000000034 /* Watch Widget Debug */ = { isa = XCBuildConfiguration; buildSettings = { CODE_SIGN_ENTITLEMENTS = InnerWatchWidgets/InnerWatchWidgets.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = VQ8J78LB7B; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Configuration/InnerWatchWidgets-Info.plist; WATCHOS_DEPLOYMENT_TARGET = 11.0; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = fobos.Inner.watchkitapp.widgets; APPLICATION_EXTENSION_API_ONLY = YES; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = watchos; SKIP_INSTALL = YES; SWIFT_VERSION = 5.0; SUPPORTED_PLATFORMS = "watchos watchsimulator"; TARGETED_DEVICE_FAMILY = 4; }; name = Debug; };
+        B00000000000000000000035 /* Watch Widget Release */ = { isa = XCBuildConfiguration; buildSettings = { CODE_SIGN_ENTITLEMENTS = InnerWatchWidgets/InnerWatchWidgets.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = VQ8J78LB7B; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Configuration/InnerWatchWidgets-Info.plist; WATCHOS_DEPLOYMENT_TARGET = 11.0; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = fobos.Inner.watchkitapp.widgets; APPLICATION_EXTENSION_API_ONLY = YES; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = watchos; SKIP_INSTALL = YES; SWIFT_VERSION = 5.0; SUPPORTED_PLATFORMS = "watchos watchsimulator"; TARGETED_DEVICE_FAMILY = 4; }; name = Release; };
+
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		A10000000000000000000008 /* Build configuration list for PBXNativeTarget "InnerWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000000000000000000000C /* Debug */,
+				A1000000000000000000000D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		FE5A88B5306D45330070039C /* Build configuration list for PBXProject "Inner" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -598,6 +813,10 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+
+        B00000000000000000000030 /* Watch App configs */ = { isa = XCConfigurationList; buildConfigurations = ( B00000000000000000000032 /* Watch App Debug */, B00000000000000000000033 /* Watch App Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        B00000000000000000000031 /* Watch Widget configs */ = { isa = XCConfigurationList; buildConfigurations = ( B00000000000000000000034 /* Watch Widget Debug */, B00000000000000000000035 /* Watch Widget Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+
 /* End XCConfigurationList section */
 	};
 	rootObject = FE5A88B2306D45330070039C /* Project object */;

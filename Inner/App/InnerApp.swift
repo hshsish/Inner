@@ -11,37 +11,14 @@ import os
 struct InnerApp: App {
     @State private var container = AppContainer()
 
+    init() {
+        WatchConnectivityBridge.shared.activate()
+    }
+
     var body: some Scene {
         WindowGroup {
-            AppRootView(
-                container: container
-            )
-            .task {
-                await startApplication()
-            }
+            AppRootView(container: container)
         }
     }
 
-    private func startApplication() async {
-        container.backgroundSyncCoordinator.register()
-
-        do {
-            if !container.preferences.healthKitRequested {
-                try await container.healthKitService
-                    .requestAuthorization()
-
-                container.preferences.healthKitRequested = true
-            }
-
-            try await container.dataSyncCoordinator.syncHistory(
-                days: 90
-            )
-
-            container.backgroundSyncCoordinator.schedule()
-        } catch {
-            AppLogger.sync.error(
-                "Application sync failed: \(error.localizedDescription)"
-            )
-        }
-    }
 }

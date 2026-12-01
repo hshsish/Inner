@@ -24,6 +24,10 @@ final class HealthSnapshotEntity {
     var sleepREM: Double?
     var sleepCore: Double?
     var sleepDeep: Double?
+    var sleepStartDate: Date?
+    var sleepEndDate: Date?
+    // Optional for lightweight migration of existing local stores.
+    var sleepStageIntervalsData: Data?
 
     var steps: Int?
     var activeEnergy: Double?
@@ -46,6 +50,9 @@ final class HealthSnapshotEntity {
         sleepREM: Double? = nil,
         sleepCore: Double? = nil,
         sleepDeep: Double? = nil,
+        sleepStartDate: Date? = nil,
+        sleepEndDate: Date? = nil,
+        sleepStageIntervalsData: Data? = nil,
         steps: Int? = nil,
         activeEnergy: Double? = nil,
         weight: Double? = nil,
@@ -65,6 +72,9 @@ final class HealthSnapshotEntity {
         self.sleepREM = sleepREM
         self.sleepCore = sleepCore
         self.sleepDeep = sleepDeep
+        self.sleepStartDate = sleepStartDate
+        self.sleepEndDate = sleepEndDate
+        self.sleepStageIntervalsData = sleepStageIntervalsData
         self.steps = steps
         self.activeEnergy = activeEnergy
         self.weight = weight

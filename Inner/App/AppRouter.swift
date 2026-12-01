@@ -21,6 +21,7 @@ enum AppRoute: Hashable {
     case today
     case history
     case insights
+    case journal
     case settings
     case morningCheckIn
     case eveningCheckIn

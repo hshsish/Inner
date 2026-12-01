@@ -20,7 +20,9 @@ final class PersistenceStore {
             HealthSnapshotEntity.self,
             DailyStateEntity.self,
             BaselineSnapshotEntity.self,
-            InsightEntity.self
+            InsightEntity.self,
+            SleepCacheEntity.self,
+            FactorEntryEntity.self
         ])
 
         let configuration = ModelConfiguration(

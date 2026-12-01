@@ -1,73 +1,62 @@
-//
-//  BaselineSection.swift
-//  Inner
-//
-//  Created by Karina Kazbekova on 01.10.2026.
-//
-
 import SwiftUI
 
 struct BaselineSection: View {
+    @Environment(\.locale) private var appLocale
+
     let baselines: [HealthMetric: BaselineSnapshot]
+    let container: AppContainer
 
     var body: some View {
-        VStack(
-            alignment: .leading,
-            spacing: 14
-        ) {
-            Text("Your Baseline")
-                .font(.title3.bold())
+        VStack(alignment: .leading, spacing: 14) {
+            InnerSectionTitle(title: "Your baseline", subtitle: "Your personal range over time")
 
             VStack(spacing: 0) {
-                baselineRow(.hrv)
-
-                Divider()
-
-                baselineRow(.restingHeartRate)
-
-                Divider()
-
-                baselineRow(.sleep)
+                baselineRow(.hrv, icon: "waveform.path.ecg", tint: InnerStyle.blue)
+                divider
+                baselineRow(.restingHeartRate, icon: "heart", tint: InnerStyle.peach)
+                divider
+                baselineRow(.sleep, icon: "moon", tint: InnerStyle.lavender)
             }
-            .padding(.horizontal, 18)
-            .background(
-                RoundedRectangle(
-                    cornerRadius: 22,
-                    style: .continuous
-                )
-                .fill(
-                    Color(
-                        .secondarySystemGroupedBackground
-                    )
-                )
-            )
+            .padding(.horizontal, 16)
+            .background(InnerStyle.cardBackground())
         }
     }
 
-    private func baselineRow(
-        _ metric: HealthMetric
-    ) -> some View {
-        let metadata = MetricMetadataProvider.metadata(
-            for: metric
-        )
+    private var divider: some View {
+        Divider().overlay(InnerStyle.primaryText.opacity(0.06)).padding(.leading, 48)
+    }
 
-        return HStack {
-            Text(metadata.title)
+    private func baselineRow(_ metric: HealthMetric, icon: String, tint: Color) -> some View {
+        let metadata = MetricMetadataProvider.metadata(for: metric)
+
+        return NavigationLink {
+            BaselineDetailView(metric: metric, container: container)
+        } label: {
+        HStack(spacing: 13) {
+            Image(systemName: icon)
+                .font(.system(size: 14, weight: .medium))
+                .foregroundStyle(tint)
+                .frame(width: 34, height: 34)
+                .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+
+            Text(LocalizedStringKey(metadata.title))
+                .font(.system(size: 14, weight: .medium))
+                .foregroundStyle(InnerStyle.primaryText.opacity(0.88))
 
             Spacer()
 
             if let baseline = baselines[metric] {
-                Text(
-                    "\(AppFormatter.decimal(baseline.range.lower))–\(AppFormatter.decimal(baseline.range.upper)) \(metadata.unit)"
-                )
-                .foregroundStyle(.secondary)
+                Text("\(AppFormatter.decimal(baseline.range.lower))–\(AppFormatter.decimal(baseline.range.upper)) \(String(localized: String.LocalizationValue(metadata.unit), locale: appLocale))")
+                    .font(.system(size: 13, weight: .medium, design: .rounded))
+                    .foregroundStyle(InnerStyle.muted)
             } else {
                 Text("Learning")
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(InnerStyle.lavender)
             }
         }
-        .font(.subheadline)
-        .padding(.vertical, 15)
+        .padding(.vertical, 13)
+        }
+        .buttonStyle(.plain)
     }
 }
-

@@ -1,10 +1,3 @@
-//
-//  CheckInButton.swift
-//  Inner
-//
-//  Created by Karina Kazbekova on 01.10.2026.
-//
-
 import SwiftUI
 
 struct CheckInButton: View {
@@ -12,11 +5,30 @@ struct CheckInButton: View {
 
     var body: some View {
         Button(action: action) {
-            Text("Check in")
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 17)
+            HStack(spacing: 10) {
+                Image(systemName: "plus")
+                    .font(.system(size: 14, weight: .bold))
+                Text("Daily check-in")
+                    .font(.system(size: 15, weight: .semibold))
+                Spacer()
+                Image(systemName: "arrow.up.right")
+                    .font(.system(size: 13, weight: .semibold))
+            }
+            .foregroundStyle(InnerStyle.primaryText)
+            .padding(.horizontal, 19)
+            .frame(maxWidth: .infinity, minHeight: 58)
+            .background {
+                RoundedRectangle(cornerRadius: 19, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: [InnerStyle.lavender.opacity(0.95), Color(red: 0.39, green: 0.43, blue: 0.88)],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                    )
+                    .shadow(color: InnerStyle.lavender.opacity(0.22), radius: 18, y: 8)
+            }
         }
-        .buttonStyle(.borderedProminent)
+        .buttonStyle(.plain)
     }
 }

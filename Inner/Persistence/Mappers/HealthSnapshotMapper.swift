@@ -22,6 +22,9 @@ enum HealthSnapshotMapper {
             sleepREM: model.sleep?.remDuration,
             sleepCore: model.sleep?.coreDuration,
             sleepDeep: model.sleep?.deepDuration,
+            sleepStartDate: model.sleep?.startDate,
+            sleepEndDate: model.sleep?.endDate,
+            sleepStageIntervalsData: model.sleep.flatMap { try? JSONEncoder().encode($0.stageIntervals ?? []) },
             steps: model.steps,
             activeEnergy: model.activeEnergy,
             weight: model.weight,
@@ -48,7 +51,10 @@ enum HealthSnapshotMapper {
                 awakeDuration: entity.sleepAwakeDuration ?? 0,
                 remDuration: entity.sleepREM ?? 0,
                 coreDuration: entity.sleepCore ?? 0,
-                deepDuration: entity.sleepDeep ?? 0
+                deepDuration: entity.sleepDeep ?? 0,
+                startDate: entity.sleepStartDate,
+                endDate: entity.sleepEndDate,
+                stageIntervals: entity.sleepStageIntervalsData.flatMap { try? JSONDecoder().decode([SleepStageInterval].self, from: $0) }
             )
         } else {
             sleep = nil

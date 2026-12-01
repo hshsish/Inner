@@ -34,6 +34,11 @@ final class AppPreferences {
         }
     }
 
+    var hasImportedHealthHistory: Bool {
+        get { defaults.bool(forKey: Keys.hasImportedHealthHistory) }
+        set { defaults.set(newValue, forKey: Keys.hasImportedHealthHistory) }
+    }
+
     var notificationsRequested: Bool {
         get {
             defaults.bool(forKey: Keys.notificationsRequested)
@@ -55,6 +60,7 @@ final class AppPreferences {
     private enum Keys {
         static let hasCompletedOnboarding = "hasCompletedOnboarding"
         static let healthKitRequested = "healthKitRequested"
+        static let hasImportedHealthHistory = "hasImportedHealthHistory"
         static let notificationsRequested = "notificationsRequested"
         static let firstBaselineDate = "firstBaselineDate"
     }

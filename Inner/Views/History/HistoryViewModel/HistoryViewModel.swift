@@ -13,20 +13,24 @@ import Observation
 final class HistoryViewModel {
     private let healthRepository: HealthRepository
     private let checkInRepository: CheckInRepository
+    private let healthKitService: HealthKitService
     private let dateProvider: AppDateProvider
 
     var period: HistoryPeriod = .thirtyDays
     var days: [HistoryDay] = []
+    var timedSamples: [TimedHealthSample] = []
     var isLoading = false
     var errorMessage: String?
 
     init(
         healthRepository: HealthRepository,
         checkInRepository: CheckInRepository,
+        healthKitService: HealthKitService,
         dateProvider: AppDateProvider
     ) {
         self.healthRepository = healthRepository
         self.checkInRepository = checkInRepository
+        self.healthKitService = healthKitService
         self.dateProvider = dateProvider
     }
 
@@ -48,9 +52,14 @@ final class HistoryViewModel {
                 end: endDate
             )
 
-            let healthRecords = try await healthRepository.fetch(
-                in: range
-            )
+            let savedRecords = try await healthRepository.fetch(in: range)
+            let liveRecords = (try? await healthKitService.fetchHealthHistory(in: range)) ?? []
+            let liveDays = Set(liveRecords.map { dateProvider.startOfDay(for: $0.date) })
+            let healthRecords = liveRecords + savedRecords.filter {
+                !liveDays.contains(dateProvider.startOfDay(for: $0.date))
+            }
+            let timedSamples = (try? await healthKitService.fetchTimedHealthSamples(in: range)) ?? []
+            self.timedSamples = timedSamples
 
             var result: [HistoryDay] = []
 
@@ -89,7 +98,13 @@ final class HistoryViewModel {
                         ),
                         hrv: health?.hrv,
                         restingHeartRate: health?.restingHeartRate,
+                        heartRate: health?.heartRate,
+                        respiratoryRate: health?.respiratoryRate,
+                        activeEnergy: health?.activeEnergy,
+                        weight: health?.weight,
                         sleepDuration: health?.sleep?.duration,
+                        sleep: health?.sleep,
+                        sleepScore: health?.sleep?.score.map(Double.init),
                         steps: health?.steps
                     )
                 )
@@ -191,11 +206,11 @@ enum HistoryPeriod: Int, CaseIterable, Sendable {
     var title: String {
         switch self {
         case .sevenDays:
-            return "7D"
+            return "7 days"
         case .thirtyDays:
-            return "30D"
+            return "30 days"
         case .ninetyDays:
-            return "90D"
+            return "90 days"
         }
     }
 }
@@ -208,6 +223,12 @@ struct HistoryDay: Identifiable, Sendable {
     let stress: Double?
     let hrv: Double?
     let restingHeartRate: Double?
+    let heartRate: Double?
+    let respiratoryRate: Double?
+    let activeEnergy: Double?
+    let weight: Double?
     let sleepDuration: TimeInterval?
+    let sleep: SleepSnapshot?
+    let sleepScore: Double?
     let steps: Int?
 }

@@ -29,6 +29,8 @@ enum HealthKitTypeProvider {
 
     static let sleepAnalysis = HKCategoryType(.sleepAnalysis)
 
+    static let timeInDaylight = HKQuantityType(.timeInDaylight)
+
     static let readTypes: Set<HKObjectType> = [
         heartRate,
         restingHeartRate,
@@ -37,6 +39,7 @@ enum HealthKitTypeProvider {
         stepCount,
         activeEnergyBurned,
         bodyMass,
-        sleepAnalysis
+        sleepAnalysis,
+        timeInDaylight
     ]
 }

@@ -9,6 +9,7 @@
 import SwiftUI
 
 struct DayDetailView: View {
+    @Environment(\.locale) private var appLocale
     private let container: AppContainer
     private let date: Date
     
@@ -55,7 +56,10 @@ struct DayDetailView: View {
                     )
                     
                     TodayHealthSection(
-                        health: state.health
+                        health: state.health,
+                        baselines: viewModel.baselines,
+                        healthKitService: container.healthKitService,
+                        sleepPreloadStore: container.sleepPreloadStore
                     )
                     
                     checkInSection(
@@ -75,12 +79,11 @@ struct DayDetailView: View {
             }
             .padding(20)
         }
-        .background(
-            Color(.systemGroupedBackground)
-        )
+        .background { InnerStyle.todayBackground().ignoresSafeArea() }
         .navigationTitle(
             date.formatted(
                 .dateTime
+                    .locale(appLocale)
                     .month(.wide)
                     .day()
             )
@@ -99,6 +102,7 @@ struct DayDetailView: View {
             Text(
                 date.formatted(
                     .dateTime
+                        .locale(appLocale)
                         .weekday(.wide)
                         .month(.wide)
                         .day()
@@ -194,7 +198,7 @@ struct DayDetailView: View {
         stress: StressLevel?
     ) -> some View {
         HStack {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.subheadline.weight(.semibold))
             
             Spacer()
@@ -265,8 +269,26 @@ struct DayDetailView: View {
             return "Relax"
         case .poorSleep:
             return "Poor sleep"
+        case .caffeine:
+            return "Caffeine"
+        case .outdoors:
+            return "Time outdoors"
+        case .mindfulness:
+            return "Mindfulness"
+        case .alcohol:
+            return "Alcohol"
+        case .illness:
+            return "Feeling unwell"
+        case .screenTime:
+            return "Screen time"
         case .other:
             return "Other"
+        case .water:
+            return "Water"
+        case .daylight:
+            return "Daylight"
+        case .smoking:
+            return "Smoking"
         }
     }
     

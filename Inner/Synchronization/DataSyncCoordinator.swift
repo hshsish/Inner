@@ -7,41 +7,45 @@
 
 
 import Foundation
+import os
 
 @MainActor
 final class DataSyncCoordinator {
     private let healthKitService: HealthKitService
     private let healthRepository: HealthRepository
     private let recalculationCoordinator: RecalculationCoordinator
+    private let baselineRepository: BaselineRepository
     private let dateProvider: AppDateProvider
 
     init(
         healthKitService: HealthKitService,
         healthRepository: HealthRepository,
         recalculationCoordinator: RecalculationCoordinator,
+        baselineRepository: BaselineRepository,
         dateProvider: AppDateProvider
     ) {
         self.healthKitService = healthKitService
         self.healthRepository = healthRepository
         self.recalculationCoordinator = recalculationCoordinator
+        self.baselineRepository = baselineRepository
         self.dateProvider = dateProvider
     }
 
     func syncToday() async throws {
         let today = Date()
 
-        guard let snapshot = try await healthKitService
-            .fetchLatestHealthSnapshot(for: today)
-        else {
-            return
+        if let snapshot = try await healthKitService
+            .fetchLatestHealthSnapshot(for: today) {
+            try await saveOrUpdate(snapshot)
         }
 
-        try await saveOrUpdate(snapshot)
-
+        // Recalculate from locally stored history even when there is no new
+        // aggregate for today, so existing data can still populate Insights.
         try await recalculationCoordinator.recalculate(
             for: today,
             baselineRange: baselineRange(for: today)
         )
+        await refreshWidgetSnapshot(for: today)
     }
 
     func syncHistory(
@@ -69,6 +73,19 @@ final class DataSyncCoordinator {
             for: endDate,
             baselineRange: range
         )
+        await refreshWidgetSnapshot(for: endDate)
+    }
+
+
+    private func refreshWidgetSnapshot(for date: Date) async {
+        do {
+            let health = try await healthRepository.fetch(for: date)
+            let baselineItems = try await baselineRepository.fetchAll()
+            let baselines = Dictionary(uniqueKeysWithValues: baselineItems.map { ($0.metric, $0) })
+            InnerWidgetSnapshotStore.save(health: health, baselines: baselines)
+        } catch {
+            AppLogger.sync.error("Widget snapshot refresh failed: \(error.localizedDescription)")
+        }
     }
 
     private func saveOrUpdate(
@@ -80,18 +97,18 @@ final class DataSyncCoordinator {
             let updated = HealthSnapshot(
                 id: existing.id,
                 date: snapshot.date,
-                heartRate: snapshot.heartRate,
-                restingHeartRate: snapshot.restingHeartRate,
-                hrv: snapshot.hrv,
-                respiratoryRate: snapshot.respiratoryRate,
-                sleep: snapshot.sleep,
-                steps: snapshot.steps,
-                activeEnergy: snapshot.activeEnergy,
-                weight: snapshot.weight,
-                sampleDate: snapshot.sampleDate,
-                syncedAt: snapshot.syncedAt,
-                source: snapshot.source,
-                sourceIdentifier: snapshot.sourceIdentifier
+                heartRate: snapshot.heartRate ?? existing.heartRate,
+                restingHeartRate: snapshot.restingHeartRate ?? existing.restingHeartRate,
+                hrv: snapshot.hrv ?? existing.hrv,
+                respiratoryRate: snapshot.respiratoryRate ?? existing.respiratoryRate,
+                sleep: snapshot.sleep ?? existing.sleep,
+                steps: snapshot.steps ?? existing.steps,
+                activeEnergy: snapshot.activeEnergy ?? existing.activeEnergy,
+                weight: snapshot.weight ?? existing.weight,
+                sampleDate: snapshot.sampleDate ?? existing.sampleDate,
+                syncedAt: snapshot.syncedAt ?? existing.syncedAt,
+                source: snapshot.source ?? existing.source,
+                sourceIdentifier: snapshot.sourceIdentifier ?? existing.sourceIdentifier
             )
 
             try await healthRepository.update(updated)

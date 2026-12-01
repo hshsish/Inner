@@ -9,34 +9,37 @@ import SwiftUI
 
 struct CheckInTagSelector: View {
     @Binding var selection: [CheckInTag]
+    var compact = false
+    @Environment(\.colorScheme) private var colorScheme
+    private var labelColor: Color { colorScheme == .light ? Color(red: 0.25, green: 0.34, blue: 0.66) : .white }
 
     private let tags = Array(CheckInTag.allCases)
 
     var body: some View {
         VStack(
             alignment: .leading,
-            spacing: 12
+            spacing: compact ? 6 : 12
         ) {
             Text("What shaped your day?")
-                .font(.headline)
+                .font(compact ? .subheadline.weight(.semibold) : .headline)
+                .foregroundStyle(labelColor)
 
             LazyVGrid(
                 columns: [
                     GridItem(.flexible()),
                     GridItem(.flexible())
                 ],
-                spacing: 10
+                spacing: compact ? 5 : 10
             ) {
                 ForEach(tags, id: \.rawValue) { tag in
                     Button {
                         toggle(tag)
                     } label: {
-                        Text(title(for: tag))
-                            .font(.subheadline.weight(.semibold))
-                            .frame(
-                                maxWidth: .infinity,
-                                minHeight: 46
-                            )
+                        Text(LocalizedStringKey(title(for: tag)))
+                            .font(.system(size: compact ? 11 : 13, weight: .semibold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                            .frame(maxWidth: .infinity, minHeight: compact ? 32 : 46)
                     }
                     .buttonStyle(
                         SelectionButtonStyle(
@@ -74,8 +77,26 @@ struct CheckInTagSelector: View {
             return "Relax"
         case .poorSleep:
             return "Poor sleep"
+        case .caffeine:
+            return "Caffeine"
+        case .outdoors:
+            return "Outdoors"
+        case .mindfulness:
+            return "Mindfulness"
+        case .alcohol:
+            return "Alcohol"
+        case .illness:
+            return "Unwell"
+        case .screenTime:
+            return "Screen time"
         case .other:
             return "Other"
+        case .water:
+            return "Water"
+        case .daylight:
+            return "Daylight"
+        case .smoking:
+            return "Smoking"
         }
     }
 }

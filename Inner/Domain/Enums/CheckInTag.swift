@@ -11,5 +11,14 @@ enum CheckInTag: String, Codable, Sendable, CaseIterable {
     case social
     case relax
     case poorSleep
+    case caffeine
+    case outdoors
+    case mindfulness
+    case alcohol
+    case illness
+    case screenTime
     case other
+    case water
+    case daylight
+    case smoking
 }
