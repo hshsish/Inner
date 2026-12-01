@@ -13,7 +13,7 @@ struct AppRootView: View {
     @State private var startupMessage: String?
     @AppStorage("inner.appearance") private var appearance = "system"
     @AppStorage("inner.language") private var language = "system"
-    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+    @AppStorage("inner.hasCompletedWelcomeV2") private var hasCompletedWelcomeV2 = false
     @AppStorage("inner.autoCheckIn.lastPresentedDay") private var lastAutoCheckInDay = ""
 
     init(container: AppContainer) {
@@ -22,8 +22,8 @@ struct AppRootView: View {
     
     var body: some View {
         Group {
-            if !hasCompletedOnboarding {
-                WelcomeView { hasCompletedOnboarding = true }
+            if !hasCompletedWelcomeV2 {
+                WelcomeView { hasCompletedWelcomeV2 = true }
             } else if isPreparing {
                 startupView
             } else {
@@ -64,8 +64,8 @@ struct AppRootView: View {
             }
             }
         }
-        .task(id: hasCompletedOnboarding) {
-            guard hasCompletedOnboarding else { return }
+        .task(id: hasCompletedWelcomeV2) {
+            guard hasCompletedWelcomeV2 else { return }
             await prepareApplication()
         }
         .environment(\.locale, Locale(identifier: resolvedLanguage))
@@ -111,6 +111,8 @@ struct AppRootView: View {
                 try await container.healthKitService.requestAuthorization()
                 container.preferences.healthKitRequested = true
             }
+
+            HealthKitHRVObserver.shared.start(syncCoordinator: container.dataSyncCoordinator)
 
             // Start the sleep query immediately after HealthKit authorization,
             // in parallel with history import and today's dashboard sync.

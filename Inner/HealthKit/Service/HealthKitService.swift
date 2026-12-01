@@ -45,4 +45,5 @@ struct ActivityProgress: Sendable {
     let currentEnergy: Double?
     let usualEnergyAtThisTime: Double?
     let comparisonDays: Int
+    let daylightSeconds: Double?
 }

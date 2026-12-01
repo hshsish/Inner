@@ -377,3 +377,56 @@
 "Cocktail" = "Cocktail";
 "One event" = "One event";
 "Two events" = "Two events";
+
+/* Health notifications */
+"Health insights" = "Health insights";
+"HRV changes" = "HRV changes";
+"Notify me about significant HRV changes and recovery." = "Notify me about significant HRV changes and recovery.";
+"Sleep report" = "Sleep report";
+"Send sleep duration and sleep score after sleep data is available." = "Send sleep duration and sleep score after sleep data is available.";
+"Daily summary · 23:00" = "Daily summary · 23:00";
+"Steps, time in daylight, active calories and HRV status." = "Steps, time in daylight, active calories and HRV status.";
+
+/* Welcome View — redesigned onboarding */
+"Welcome.Continue" = "Continue";
+"Welcome.ConnectHealth" = "Connect Apple Health";
+"Welcome.AlreadyHaveHealth" = "I already have HealthKit data";
+"Welcome.Back" = "Back";
+"Welcome.StatusBalanced" = "Body balance · within range";
+"Welcome.HeroTitle" = "Understand your body.\nUnderstand yourself.";
+"Welcome.HeroSubtitle" = "INNER brings Apple Health signals, sleep analysis and daily check-ins together to help you see the bigger picture of your wellbeing.";
+"Welcome.BalanceIndex" = "Balance index";
+"Welcome.Optimal" = "Optimal";
+"Welcome.Sleep" = "Sleep";
+"Welcome.HeartRate" = "Heart rate";
+"Welcome.SignalsEyebrow" = "APPLE HEALTH · BIOMETRICS";
+"Welcome.SignalsTitle" = "Every body signal in one calm rhythm";
+"Welcome.SignalsSubtitle" = "INNER weaves sleep stages, HRV, resting heart rate, and respiration into a clear daily picture.";
+"Welcome.SleepSubtitle" = "Sleep duration and continuity";
+"Welcome.RestingHeartRate" = "Resting heart rate";
+"Welcome.HRV" = "HRV";
+"Welcome.AppleWatch" = "Apple Watch Widgets";
+"Welcome.AppleWatchSubtitle" = "Live stress & sleep metrics on your wrist";
+"Welcome.BaselineEyebrow" = "YOUR PERSONAL BASELINE";
+"Welcome.BaselineTitle" = "Compare your signals with your own baseline";
+"Welcome.BaselineSubtitle" = "INNER looks at your individual patterns and helps you notice meaningful changes instead of comparing you with population averages.";
+"Welcome.CurrentBalance" = "Current balance";
+"Welcome.Calm" = "Calm";
+"Welcome.Balanced" = "Balanced";
+"Welcome.Focus" = "Focus";
+"Welcome.BaselineInsight" = "Check in with how you feel. Over time, INNER can compare your notes with health data and help you explore what influences your wellbeing.";
+"Welcome.PrivacyEyebrow" = "APPLE HEALTH · ACCESS";
+"Welcome.PrivacyTitle" = "Only the data that helps you understand yourself";
+"Welcome.PrivacySubtitle" = "After you continue, iOS will show its system permission request for Apple Health. You can change access at any time in your device settings.";
+"Welcome.PermissionSleep" = "Sleep";
+"Welcome.PermissionSleepSubtitle" = "Sleep duration and stages";
+"Welcome.PermissionHeart" = "Heart rhythm";
+"Welcome.PermissionHeartSubtitle" = "HRV and resting heart rate";
+"Welcome.PermissionActivity" = "Activity";
+"Welcome.PermissionActivitySubtitle" = "Steps, energy and respiratory rate";
+"Welcome.PrivacyNote" = "HealthKit data is used for INNER features and is not shared with third parties through the app. Access is controlled in iOS settings.";
+"Welcome.TodayTitle" = "Your health";
+"Welcome.TodaySubtitle" = "Your body signals · daily overview";
+"Welcome.StressToday" = "TODAY’S STRESS";
+"Welcome.InBalance" = "In balance";
+"Welcome.SleepScore" = "Sleep score · 99";

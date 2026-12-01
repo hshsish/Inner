@@ -36,7 +36,26 @@ final class DataSyncCoordinator {
 
         if let snapshot = try await healthKitService
             .fetchLatestHealthSnapshot(for: today) {
+            let previous = try await healthRepository.fetch(for: snapshot.date)
             try await saveOrUpdate(snapshot)
+
+            // Notifications are evaluated only after a successful HealthKit read.
+            HealthNotificationManager.shared.evaluateHRV(
+                current: snapshot.hrv,
+                previous: previous?.hrv
+            )
+            HealthNotificationManager.shared.notifySleepIfNeeded(
+                snapshot.sleep,
+                for: snapshot.date
+            )
+
+            let activity = try? await healthKitService.fetchActivityProgress(for: today)
+            let hrvBaseline = try? await baselineRepository.fetch(metric: .hrv)
+            HealthNotificationManager.shared.scheduleDailySummary(
+                snapshot: snapshot,
+                daylightSeconds: activity?.daylightSeconds,
+                baselineHRV: hrvBaseline?.median
+            )
         }
 
         // Recalculate from locally stored history even when there is no new

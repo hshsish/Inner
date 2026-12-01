@@ -8,6 +8,9 @@ struct SettingsView: View {
     @State private var reminderMessage: String?
     @State private var reminderTime: Date = Calendar.current.date(from: DateComponents(hour: 20, minute: 0)) ?? Date()
     @AppStorage("inner.watchChargingReminders.enabled") private var watchChargingRemindersEnabled = false
+    @AppStorage("inner.healthNotifications.hrv") private var hrvNotificationsEnabled = false
+    @AppStorage("inner.healthNotifications.sleep") private var sleepNotificationsEnabled = false
+    @AppStorage("inner.healthNotifications.dailySummary") private var dailySummaryEnabled = false
     @State private var watchChargingReminderTime: Date = Calendar.current.date(from: DateComponents(hour: 21, minute: 30)) ?? Date()
     @State private var isSyncing = false
     @State private var syncMessage: String?
@@ -235,10 +238,77 @@ struct SettingsView: View {
                     .font(.system(size: 11))
                     .foregroundStyle(InnerStyle.muted)
                     .lineSpacing(3)
+                Divider().overlay(InnerStyle.primaryText.opacity(0.07)).padding(.vertical, 5)
+                Text("Health insights").font(.system(size: 13, weight: .semibold)).foregroundStyle(InnerStyle.primaryText)
+                healthNotificationToggle(
+                    title: "HRV changes",
+                    detail: "Notify me about significant HRV changes and recovery.",
+                    icon: "waveform.path.ecg",
+                    isOn: $hrvNotificationsEnabled
+                )
+                healthNotificationToggle(
+                    title: "Sleep report",
+                    detail: "Send sleep duration and sleep score after sleep data is available.",
+                    icon: "moon.zzz.fill",
+                    isOn: $sleepNotificationsEnabled
+                )
+                healthNotificationToggle(
+                    title: "Daily summary · 23:00",
+                    detail: "Steps, time in daylight, active calories and HRV status.",
+                    icon: "chart.bar.xaxis",
+                    isOn: $dailySummaryEnabled
+                )
             }
             .padding(16)
             .background(InnerStyle.cardBackground())
         }
+    }
+
+    private func healthNotificationToggle(
+        title: String,
+        detail: String,
+        icon: String,
+        isOn: Binding<Bool>
+    ) -> some View {
+        HStack(spacing: 11) {
+            Image(systemName: icon)
+                .font(.system(size: 15))
+                .foregroundStyle(InnerStyle.lavender)
+                .frame(width: 34, height: 34)
+                .background(InnerStyle.lavender.opacity(0.12), in: Circle())
+            VStack(alignment: .leading, spacing: 3) {
+                Text(LocalizedStringKey(title))
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(InnerStyle.primaryText)
+                Text(LocalizedStringKey(detail))
+                    .font(.system(size: 10))
+                    .foregroundStyle(InnerStyle.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 4)
+            Toggle(LocalizedStringKey(title), isOn: isOn)
+                .labelsHidden()
+                .tint(InnerStyle.lavender)
+                .onChange(of: isOn.wrappedValue) { _, enabled in
+                    Task {
+                        if enabled {
+                            let allowed = await HealthNotificationManager.shared.requestPermission()
+                            if !allowed {
+                                isOn.wrappedValue = false
+                            } else {
+                                if title == "HRV changes" {
+                                    HealthKitHRVObserver.shared.start(syncCoordinator: container.dataSyncCoordinator)
+                                }
+                                do { try await container.dataSyncCoordinator.syncToday() } catch { }
+                            }
+                        } else if title == "HRV changes" {
+                            HealthKitHRVObserver.shared.stop()
+                        }
+                        HealthNotificationManager.shared.refreshSettings()
+                    }
+                }
+        }
+        .padding(.vertical, 5)
     }
 
     private var privacySection: some View {

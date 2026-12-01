@@ -456,3 +456,56 @@
 
 /* Journal entries and labels */
 "entries" = "entradas";
+
+/* Health notifications */
+"Health insights" = "Avisos de salud";
+"HRV changes" = "Cambios de HRV";
+"Notify me about significant HRV changes and recovery." = "Avisarme de cambios importantes en el HRV y la recuperación.";
+"Sleep report" = "Informe del sueño";
+"Send sleep duration and sleep score after sleep data is available." = "Enviar la duración y la puntuación del sueño cuando haya datos disponibles.";
+"Daily summary · 23:00" = "Resumen diario · 23:00";
+"Steps, time in daylight, active calories and HRV status." = "Pasos, tiempo a la luz del día, calorías activas y estado del HRV.";
+
+/* Welcome View — redesigned onboarding */
+"Welcome.Continue" = "Continuar";
+"Welcome.ConnectHealth" = "Conectar Apple Health";
+"Welcome.AlreadyHaveHealth" = "Ya tengo datos de HealthKit";
+"Welcome.Back" = "Atrás";
+"Welcome.StatusBalanced" = "Equilibrio corporal · normal";
+"Welcome.HeroTitle" = "Comprende tu cuerpo.\nCompréndete mejor.";
+"Welcome.HeroSubtitle" = "INNER reúne señales de Apple Health, análisis del sueño y registros diarios para ayudarte a comprender tu bienestar en conjunto.";
+"Welcome.BalanceIndex" = "Índice de equilibrio";
+"Welcome.Optimal" = "Óptimo";
+"Welcome.Sleep" = "Sueño";
+"Welcome.HeartRate" = "Pulso";
+"Welcome.SignalsEyebrow" = "APPLE HEALTH · BIOMETRÍA";
+"Welcome.SignalsTitle" = "Todas tus señales en un mismo ritmo";
+"Welcome.SignalsSubtitle" = "INNER integra fases del sueño, VFC, pulso en reposo y respiración en una visión clara de tu día.";
+"Welcome.SleepSubtitle" = "Duración y continuidad del sueño";
+"Welcome.RestingHeartRate" = "Pulso en reposo";
+"Welcome.HRV" = "VFC (HRV)";
+"Welcome.AppleWatch" = "Widgets Apple Watch";
+"Welcome.AppleWatchSubtitle" = "Estrés y sueño sincronizados en tu muñeca";
+"Welcome.BaselineEyebrow" = "TU REFERENCIA PERSONAL";
+"Welcome.BaselineTitle" = "Compara tus señales con tu propio nivel habitual";
+"Welcome.BaselineSubtitle" = "INNER tiene en cuenta tus patrones individuales y te ayuda a detectar cambios importantes, sin compararte con promedios generales.";
+"Welcome.CurrentBalance" = "Equilibrio actual";
+"Welcome.Calm" = "Calma";
+"Welcome.Balanced" = "Equilibrio";
+"Welcome.Focus" = "Enfoque";
+"Welcome.BaselineInsight" = "Registra cómo te sientes. Con el tiempo, INNER relacionará tus notas con los datos de salud para ayudarte a descubrir qué influye en tu bienestar.";
+"Welcome.PrivacyEyebrow" = "APPLE HEALTH · ACCESO";
+"Welcome.PrivacyTitle" = "Solo los datos que te ayudan a conocerte";
+"Welcome.PrivacySubtitle" = "Al continuar, iOS mostrará la solicitud del sistema para acceder a Apple Health. Puedes cambiar los permisos en los ajustes del dispositivo.";
+"Welcome.PermissionSleep" = "Sueño";
+"Welcome.PermissionSleepSubtitle" = "Duración y fases del sueño";
+"Welcome.PermissionHeart" = "Ritmo cardíaco";
+"Welcome.PermissionHeartSubtitle" = "VFC y pulso en reposo";
+"Welcome.PermissionActivity" = "Actividad";
+"Welcome.PermissionActivitySubtitle" = "Pasos, energía y respiración";
+"Welcome.PrivacyNote" = "Los datos de HealthKit se utilizan para las funciones de INNER y no se comparten con terceros a través de la app. El acceso se controla desde los ajustes de iOS.";
+"Welcome.TodayTitle" = "Tu salud";
+"Welcome.TodaySubtitle" = "Señales de tu cuerpo · resumen diario";
+"Welcome.StressToday" = "ESTRÉS DE HOY";
+"Welcome.InBalance" = "En equilibrio";
+"Welcome.SleepScore" = "Puntuación del sueño · 99";

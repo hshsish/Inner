@@ -457,3 +457,55 @@
 
 /* Journal entries and labels */
 "entries" = "записей";
+
+/* Health notifications */
+"Health insights" = "Уведомления о здоровье";
+"HRV changes" = "Изменения HRV";
+"Notify me about significant HRV changes and recovery." = "Сообщать о значительных изменениях HRV и восстановлении.";
+"Sleep report" = "Отчёт о сне";
+"Send sleep duration and sleep score after sleep data is available." = "Присылать длительность и оценку сна после появления данных.";
+"Daily summary · 23:00" = "Ежедневная сводка · 23:00";
+"Steps, time in daylight, active calories and HRV status." = "Шаги, время на солнце, активные калории и состояние HRV.";
+
+/* Welcome View — redesigned onboarding */
+"Welcome.Continue" = "Продолжить";
+"Welcome.ConnectHealth" = "Подключить Apple Health";
+"Welcome.AlreadyHaveHealth" = "Уже есть данные HealthKit";
+"Welcome.Back" = "Назад";
+"Welcome.StatusBalanced" = "Баланс организма · в норме";
+"Welcome.HeroTitle" = "Понимай своё тело.\nПонимай себя.";
+"Welcome.HeroSubtitle" = "INNER объединяет сигналы Apple Health, анализ сна и ежедневные отметки, чтобы помочь увидеть целостную картину самочувствия.";
+"Welcome.BalanceIndex" = "Индекс равновесия";
+"Welcome.Optimal" = "Оптимально";
+"Welcome.Sleep" = "Сон";
+"Welcome.HeartRate" = "Пульс";
+"Welcome.SignalsEyebrow" = "APPLE HEALTH · БИОМЕТРИЯ";
+"Welcome.SignalsTitle" = "Все сигналы тела в одном ритме";
+"Welcome.SignalsSubtitle" = "INNER бережно собирает сон, ВСР, пульс в покое и дыхание, превращая сухие цифры в понятную картину дня.";
+"Welcome.SleepSubtitle" = "Глубокие фазы и непрерывность";
+"Welcome.RestingHeartRate" = "Пульс в покое";
+"Welcome.HRV" = "ВСР (HRV)";
+"Welcome.AppleWatch" = "Apple Watch";
+"Welcome.AppleWatchSubtitle" = "Синхронизация стресса и сна на запястье";
+"Welcome.BaselineEyebrow" = "ПЕРСОНАЛЬНАЯ НОРМА";
+"Welcome.BaselineTitle" = "Сравнивай показатели со своей нормой";
+"Welcome.BaselineSubtitle" = "INNER учитывает индивидуальные изменения и помогает замечать закономерности, а не сравнивать себя с усреднёнными значениями.";
+"Welcome.CurrentBalance" = "Текущий баланс";
+"Welcome.Calm" = "Спокойствие";
+"Welcome.Balanced" = "Баланс";
+"Welcome.Focus" = "Фокус";
+"Welcome.BaselineInsight" = "Отмечай своё состояние. Со временем INNER сопоставит записи с данными здоровья и поможет заметить, что влияет на самочувствие.";
+"Welcome.PrivacyEyebrow" = "APPLE HEALTH · ДОСТУП";
+"Welcome.PrivacyTitle" = "Только те данные, которые помогают понять себя";
+"Welcome.PrivacySubtitle" = "После продолжения iOS покажет системный запрос доступа к данным Apple Health. Разрешения можно изменить в настройках устройства.";
+"Welcome.PermissionSleep" = "Сон";
+"Welcome.PermissionSleepSubtitle" = "Продолжительность и фазы сна";
+"Welcome.PermissionHeart" = "Сердечный ритм";
+"Welcome.PermissionHeartSubtitle" = "ВСР и пульс в покое";
+"Welcome.PermissionActivity" = "Активность";
+"Welcome.PermissionActivitySubtitle" = "Шаги, энергия и дыхание";
+"Welcome.PrivacyNote" = "Данные HealthKit используются для функций INNER и не передаются третьим лицам через приложение. Доступ контролируется настройками iOS.";
+"Welcome.TodayTitle" = "Твоё здоровье";
+"Welcome.TodaySubtitle" = "Сигналы организма · обзор дня";
+"Welcome.StressToday" = "СТРЕСС СЕГОДНЯ";
+"Welcome.InBalance" = "В равновесии";

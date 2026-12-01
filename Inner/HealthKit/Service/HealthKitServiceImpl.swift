@@ -77,7 +77,8 @@ final class HealthKitServiceImpl: HealthKitService, @unchecked Sendable {
 
         async let stepSamplesTask = quantityQueryService.samples(type: HealthKitTypeProvider.stepCount, startDate: historyStart, endDate: currentCutoff)
         async let energySamplesTask = quantityQueryService.samples(type: HealthKitTypeProvider.activeEnergyBurned, startDate: historyStart, endDate: currentCutoff)
-        let (stepSamples, energySamples) = try await (stepSamplesTask, energySamplesTask)
+        async let daylightSamplesTask = quantityQueryService.samples(type: HealthKitTypeProvider.timeInDaylight, startDate: dayStart, endDate: currentCutoff)
+        let (stepSamples, energySamples, daylightSamples) = try await (stepSamplesTask, energySamplesTask, daylightSamplesTask)
 
         func total(_ samples: [HKQuantitySample], day: Date, unit: HKUnit) -> Double {
             let cutoff = day.addingTimeInterval(elapsed)
@@ -101,7 +102,8 @@ final class HealthKitServiceImpl: HealthKitService, @unchecked Sendable {
             usualStepsAtThisTime: historicalSteps.isEmpty ? nil : historicalSteps.reduce(0, +) / Double(historicalSteps.count),
             currentEnergy: energySamples.isEmpty ? nil : currentEnergy,
             usualEnergyAtThisTime: historicalEnergy.isEmpty ? nil : historicalEnergy.reduce(0, +) / Double(historicalEnergy.count),
-            comparisonDays: max(historicalSteps.count, historicalEnergy.count)
+            comparisonDays: max(historicalSteps.count, historicalEnergy.count),
+            daylightSeconds: daylightSamples.reduce(0) { $0 + $1.quantity.doubleValue(for: .second()) }
         )
     }
 
