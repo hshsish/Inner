@@ -139,3 +139,15 @@ The repository includes:
 ---
 
 **INNER — Understand your body. Understand yourself.**
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/today.PNG" width="220" alt="Home Screen" />
+  <img src="screenshots/history.PNG" width="220" alt="Water Parameters" />
+  <img src="screenshots/Insights.PNG" width="220" alt="Aquatic Life" />
+</p>
+
+<p align="center">
+  <img src="screenshots/Journal.PNG" width="220" alt="Events and Reminders" />
+  <img src="screenshots/settings.PNG" width="220" alt="Analytics and Insights" />
+</p>
